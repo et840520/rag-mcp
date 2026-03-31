@@ -1,0 +1,32 @@
+# Core MCP dependencies
+fastmcp
+requests
+
+# SQL database drivers (optional - install as needed)
+# For MySQL support:
+# mysql-connector-python
+
+# For PostgreSQL support: 
+# psycopg2-binary
+
+# For Microsoft SQL Server support (choose one):
+# pyodbc              # Requires ODBC driver installation
+# pymssql             # Pure Python, no ODBC needed
+
+# For advanced SQLite features:
+# sqlite-utilsdencies
+fastmcp
+requests
+
+# SQL database drivers (optional - install as needed)
+# For MySQL support:
+# mysql-connector-python
+
+# For PostgreSQL support: 
+# psycopg2-binary
+
+# For Microsoft SQL Server support:
+pyodbc
+
+# For advanced SQLite features:
+# sqlite-utils

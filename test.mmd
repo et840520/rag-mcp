@@ -1,0 +1,49 @@
+sequenceDiagram
+    autonumber
+    participant U as 使用者 / Copilot（IDE）
+    participant MCP as MCP Server（tools）
+    participant VDB as 向量資料庫
+    participant SRC as 原始內容/程式碼庫
+    participant IDX as 摘要索引（離線產）
+
+    %% 可選：會話回憶
+    U->>MCP: session_recall()
+    MCP-->>U: （可選）會話摘要
+
+    %% 主流程：檢索 → 重排 → 摘要
+    U->>MCP: search(query,k,filters)
+    MCP->>VDB: 向量+BM25 檢索
+    VDB-->>MCP: candidates（docId, score, snippet）
+    MCP->>MCP: rerank(topN)
+    MCP->>MCP: summarize(mode, budget, query)
+
+    alt 超出 token 預算
+        loop 壓縮迭代（reduce/refine）
+            MCP->>MCP: tighten_summary(budget_down)
+        end
+        MCP-->>U: 高密度要點 + 引用（受限長度）
+    else 在預算內
+        MCP-->>U: 高密度要點 + 引用
+    end
+
+    opt 需要原文細節
+        U->>MCP: fetch_chunk(docId, span/line-range)
+        MCP->>SRC: 讀取指定片段
+        SRC-->>MCP: 原文小片段
+        MCP-->>U: 原文片段（可追溯）
+    end
+
+    opt 需要來源清單
+        U->>MCP: cite(docIds)
+        MCP-->>U: 來源連結/版本/行號
+    end
+
+    U-->>U: 產出回覆/程式碼
+
+    opt 寫回會話摘要
+        U->>MCP: session_memorize(summary)
+        MCP-->>U: OK
+    end
+
+    %% 備註：IDX 由離線程序建立並供 VDB/SRC 對應
+    Note over IDX,VDB: 離線建立多層摘要索引，與原文（SRC）行號/位移映射

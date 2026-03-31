@@ -1,0 +1,27 @@
+{
+  "inputs": [
+    // The "inputs" section defines the inputs required for the MCP server configuration.
+    {
+      "type": "promptString"
+    }
+  ],
+  "servers": {
+    // The "servers" section defines the MCP servers you want to use.
+    "rag": {
+      "command": "/Users/jay/Documents/SCode/rag-mcp/.venv/bin/python",
+      "args": [
+        "/Users/jay/Documents/SCode/rag-mcp/rag_mcp.py"
+      ]
+    },
+    "sql": {
+      "command": "/Users/jay/Documents/SCode/rag-mcp/.venv/bin/python",
+      "args": [
+        "/Users/jay/Documents/SCode/rag-mcp/sql_mcp.py"
+      ],
+      "env": {
+        "SQL_DEFAULT_DB_TYPE": "mssql",
+        "SQL_DEFAULT_DB_PATH": "server=cdtlab01.database.windows.net;database=cmath;user=cdtuser@cdtlab01;password=1qazxsw2#EDCVFR$;port=1433"
+      }
+    }
+  }
+}
